@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Тебе кличуть у «Свої»</title>
+<meta name="description" content="Майстри, речі й поради — через друзів, яким довіряєш">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Свої">
+<meta property="og:title" content="Тебе кличуть у «Свої»">
+<meta property="og:description" content="Майстри, речі й поради — через друзів, яким довіряєш">
+<meta property="og:image" content="https://avromanchukk-ops.github.io/svoi-invite/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B0F17">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(120% 70% at 20% 0,#1E2E4E,#0B0F17 60%);color:#EEF2F8;font:16px/1.5 system-ui,-apple-system,Roboto,sans-serif;display:flex;justify-content:center}
+main{width:100%;max-width:440px;padding:24px 18px 32px;display:flex;flex-direction:column;gap:16px}
+.card{background:#151B27;border:1px solid rgba(255,255,255,.09);border-radius:20px;overflow:hidden}
+.card img{display:block;width:100%;height:auto}
+.in{padding:18px}
+h1{font-size:26px;line-height:1.15;margin:0 0 8px}
+p{margin:0;color:#A9B6CB}
+.btn{display:flex;align-items:center;justify-content:center;height:54px;border-radius:16px;font-weight:700;font-size:16px;text-decoration:none;color:#fff;background:linear-gradient(180deg,#7DB4FF,#5598F6 55%,#3B78DC);border:1px solid rgba(160,200,255,.55);box-shadow:0 2px 18px rgba(69,146,240,.42)}
+.code{font:700 26px/1 ui-monospace,Menlo,monospace;letter-spacing:5px;text-align:center;padding:16px;border-radius:14px;border:1px dashed rgba(143,184,255,.45);background:rgba(85,152,246,.08)}
+.mut{color:#8E99AB;font-size:14px;text-align:center}
+.box{padding:14px;border-radius:14px;background:rgba(224,164,60,.1);border:1px solid rgba(224,164,60,.35);color:#F2D29A;font-size:14px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <div class="card">
+    <img src="og.png" alt="Знак «Свої»: людинки тримаються за руки й складаються в літеру С" width="1200" height="630">
+    <div class="in">
+      <h1 id="title">Тебе кличуть у «Свої»</h1>
+      <p>Додайся в коло — і побачиш, хто з друзів і друзів друзів уміє, має чи позичить потрібне.</p>
+    </div>
+  </div>
+  <a class="btn" id="open" href="#">Відкрити у «Свої»</a>
+  <div class="box" id="noapp" hidden>Схоже, «Свої» ще не встановлено. Застосунок поки в тестуванні — попроси <b id="who2">друга</b> надіслати файл для встановлення. Потім знову натисни це посилання.</div>
+  <div id="codewrap">
+    <p class="mut" style="margin-bottom:8px">Або введи код у «Свої» → «Коло» → «Ввести код друга»</p>
+    <div class="code" id="code"></div>
+  </div>
+</main>
+<script>
+{
+  const q = new URLSearchParams(location.search);
+  const code = (q.get('c') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+  const name = (q.get('n') || '').slice(0, 60);
+  if (name) {
+    document.getElementById('title').textContent = name + ' кличе тебе у «Свої»';
+    document.getElementById('who2').textContent = name;
+  }
+  if (code) document.getElementById('code').textContent = code.slice(0, 3) + ' ' + code.slice(3);
+  else document.getElementById('codewrap').hidden = true;
+  const deep = 'add/' + code + (name ? '?n=' + encodeURIComponent(name) : '');
+  const back = location.origin + location.pathname + '?c=' + code + (name ? '&n=' + encodeURIComponent(name) : '') + '&noapp=1';
+  const android = /Android/i.test(navigator.userAgent);
+  document.getElementById('open').href = android
+    ? 'intent://' + deep + '#Intent;scheme=svoi;package=ua.svoi.app;S.browser_fallback_url=' + encodeURIComponent(back) + ';end'
+    : 'svoi://' + deep;
+  if (q.get('noapp')) document.getElementById('noapp').hidden = false;
+}
+</script>
+</body>
+</html>
